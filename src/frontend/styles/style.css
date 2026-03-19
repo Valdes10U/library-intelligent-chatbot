@@ -1,0 +1,387 @@
+@keyframes openBook {
+    0% {
+        transform: perspective(1000px) rotateY(0);
+    }
+    100% {
+        transform: perspective(1000px) rotateY(-145deg);
+    }
+}
+
+@keyframes closeBook {
+    0% {
+        transform: perspective(1000px) rotateY(-145deg);
+    }
+    100% {
+        transform: perspective(1000px) rotateY(0);
+    }
+}
+
+@keyframes rotateBook {
+    0% {
+        transform: perspective(1000px) rotateY(0);
+    }
+    50% {
+        transform: perspective(1000px) rotateY(-90deg);
+    }
+    100% {
+        transform: perspective(1000px) rotateY(-180deg);
+    }
+}
+
+.book-cover {
+    height: 600px;
+    width: 500px;
+    background-color: #8B4513;
+    color: #F5DEB3;
+    font-family: 'Courier New', Courier, monospace;
+    border: 10px solid #DAA520;
+    margin: 50px;
+    text-align: center;
+    padding: 50px;
+}
+
+.book-back-cover {
+    height: 600px;
+    width: 500px;
+    background-color: #8B4513;
+    color: #F5DEB3;
+    border: 10px solid #DAA520;
+    margin: 50px;
+    text-align: center;
+    padding: 30px;
+}
+
+.book-back-cover-rotate {
+    animation: rotateBook 2s linear;
+    height: 600px;
+    width: 500px;
+    background-color: #8B4513;
+    color: #F5DEB3;
+    border: 10px solid #DAA520;
+    margin: 50px;
+    text-align: center;
+    padding: 30px;
+}
+
+.book-cover:before {
+    content: '';
+    position: absolute;
+    width: 0;
+    height: 0;
+    border-style: solid;
+    border-width: 20px;
+    border-color: #8B4513 transparent transparent transparent;
+    top: 100%;
+    left: 0;
+}
+
+.book-cover .cover-inner {
+    position: relative;
+    height: 100%;
+    width: 100%;
+    background: #8B4513;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    text-align: center;
+    padding: 20px;
+    box-shadow: 0 0 20px rgba(0, 0, 0, 0.5);
+}
+
+.book-cover .cover-inner button {
+    margin-top: 20px;
+}
+
+.book-cover-effect {
+    animation: openBook 2s forwards;
+    transform-origin: left;
+    height: 600px;
+    width: 500px;
+    background-color: #8B4513;
+    color: #F5DEB3;
+    font-family: 'Courier New', Courier, monospace;
+    border: 10px solid #DAA520;
+    box-shadow: 0 0 10px rgba(0, 0, 0, 0.5);
+    margin: 50px;
+    text-align: center;
+    padding: 50px;
+}
+
+.book-cover-effect:before {
+    content: '';
+    position: absolute;
+    width: 0;
+    height: 0;
+    border-style: solid;
+    border-width: 20px;
+    border-color: #8B4513 transparent transparent transparent;
+    top: 100%;
+    left: 0;
+}
+
+.book-cover-effect .cover-inner {
+    position: relative;
+    height: 100%;
+    width: 100%;
+    background: #8B4513;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    text-align: center;
+    padding: 20px;
+    box-shadow: 0 0 20px rgba(0, 0, 0, 0.5);
+}
+
+.book-cover-effect .cover-inner button {
+    margin-top: 20px;
+}
+
+.book-cover-effect-close {
+    animation: closeBook 2s forwards;
+    transform-origin: left;
+    height: 600px;
+    width: 500px;
+    background-color: #8B4513;
+    color: #F5DEB3;
+    font-family: 'Courier New', Courier, monospace;
+    border: 10px solid #DAA520;
+    box-shadow: 0 0 10px rgba(0, 0, 0, 0.5);
+    margin: 50px;
+    text-align: center;
+    padding: 50px;
+}
+
+.book-cover-effect-close:before {
+    content: '';
+    position: absolute;
+    width: 0;
+    height: 0;
+    border-style: solid;
+    border-width: 20px;
+    border-color: transparent transparent #8B4513 transparent;
+    top: 100%;
+    left: 0;
+}
+
+.book-cover-effect-close .cover-inner {
+    position: relative;
+    height: 100%;
+    width: 100%;
+    background: #8B4513;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    text-align: center;
+    padding: 20px;
+    box-shadow: 0 0 20px rgba(0, 0, 0, 0.5);
+}
+
+.book-cover-effect-close .cover-inner button {
+    margin-top: 20px;
+}
+
+.book-cover-effect-rotate {
+    animation: rotateBook 2s linear;
+    height: 600px;
+    width: 500px;
+    background-color: #8B4513;
+    color: #F5DEB3;
+    font-family: 'Courier New', Courier, monospace;
+    border: 10px solid #DAA520;
+    box-shadow: 0 0 10px rgba(0, 0, 0, 0.5);
+    margin: 50px;
+    text-align: center;
+    padding: 50px;
+}
+
+.book-cover-effect-rotate:before {
+    content: '';
+    position: absolute;
+    width: 0;
+    height: 0;
+    border-style: solid;
+    border-width: 20px;
+    border-color: #8B4513 transparent transparent transparent;
+    top: 100%;
+    left: 0;
+}
+
+.book-cover-effect-rotate .cover-inner {
+    position: relative;
+    height: 100%;
+    width: 100%;
+    background: #8B4513;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    text-align: center;
+    padding: 20px;
+    box-shadow: 0 0 20px rgba(0, 0, 0, 0.5);
+}
+
+.book-cover-effect-rotate .cover-inner button {
+    margin-top: 20px;
+}
+
+.book-content-booky {
+    display: none;
+    height: 600px;
+    width: 900px;
+    background-color: #F5DEB3;
+    color: black;
+    font-family: 'Courier New', Courier, monospace;
+    border: 30px solid #8B4513;
+    box-shadow: 0 0 0 10px #DAA520;
+    margin: 50px;
+    text-align: center;
+    padding: 50px;
+    position: relative;
+    perspective: 2000px;
+}
+
+.book-content-booky:before {
+    content: '';
+    position: absolute;
+    top: 0;
+    left: 50%;
+    width: 50%;
+    height: 100%;
+    box-shadow: -15px 0 15px rgba(0, 0, 0, 0.2);
+}
+
+.book-content-library {
+    display: none;
+    height: 600px;
+    width: 900px;
+    background-color: #F5DEB3;
+    color: black;
+    font-family: 'Courier New', Courier, monospace;
+    border: 30px solid #8B4513;
+    box-shadow: 0 0 0 10px #DAA520;
+    margin: 50px;
+    text-align: center;
+    padding: 50px;
+    position: relative;
+    perspective: 2000px;
+}
+
+.book-content-library:before {
+    content: '';
+    position: absolute;
+    top: 0;
+    left: 50%;
+    width: 50%;
+    height: 100%;
+    box-shadow: -15px 0 15px rgba(0, 0, 0, 0.2);
+}
+
+.chatbot {
+    border: 1px solid #DAA520;
+    height: 370px;
+    width: 380px;
+    overflow-y: scroll;
+    padding-top: 10px;
+}
+
+#back-to-cover-booky {
+    position: absolute;
+    top: 10px;
+    left: 10px;
+    cursor: pointer;
+}
+
+#back-to-cover-library {
+    position: absolute;
+    top: 10px;
+    left: 10px;
+    cursor: pointer;
+}
+
+.ribbon {
+    position: absolute;
+    width: 50px;
+    height: 50px;
+    background-color: #ca0202;
+}
+
+.ribbon:after {
+    content: '';
+    position: absolute;
+    top: 100%;
+    left: 0;
+    width: 0;
+    height: 0;
+    border-style: solid;
+    border-width: 25px 25px 0 25px;
+    border-color: #ca0202 transparent transparent transparent;
+}
+
+.book-cover .ribbon {
+    bottom: 40px;
+    left: 495px;
+    margin-bottom: 5.35rem !important;
+}
+
+.book-content-booky .ribbon {
+    height: 570px;
+    width: 50px;
+    left: 50%;
+    transform: translateX(-50%);
+}
+
+.book-content-library .ribbon {
+    height: 570px;
+    width: 50px;
+    left: 50%;
+    transform: translateX(-50%);
+}
+
+.ignorar-margen-izq {
+    margin-left: -3rem !important;
+}
+.ignorar-margen-arriba {
+    margin-top: -3rem !important;
+}
+#send-btn {
+    border-radius: 100%;
+    width: 40px;
+    height: 40px;
+    padding-top: 10px;
+    padding-left: 10px;
+}
+
+html, body {
+    background-image: url('../assets/fondo.jfif');
+    background-size: cover;
+    background-position: calc(50% - 20px) center;
+}
+
+.chatbot-message {
+    margin-right: auto;
+    color: black;
+    background-color: #DAA520;
+    border-radius: 25px 25px 25px 0;
+    padding: 10px;
+    margin-bottom: 10px;
+    font-size: 14px;
+    text-align: left;
+    word-wrap: break-word;
+    margin-left: 10px;
+    width: fit-content;
+    max-width: 70%;
+}
+
+.user-message {
+    margin-left: auto;
+    color: white;
+    background-color: #ca0202;
+    border-radius: 25px 25px 0 25px;
+    padding: 10px;
+    margin-bottom: 10px;
+    font-size: 14px;
+    text-align: right;
+    word-wrap: break-word;
+    margin-right: 10px;
+    width: fit-content;
+    max-width: 60%;
+}

@@ -1,0 +1,384 @@
+<!DOCTYPE html>
+<html>
+<head>
+    <title>Booky</title>
+    <link rel="stylesheet" href="https://stackpath.bootstrapcdn.com/bootstrap/4.3.1/css/bootstrap.min.css">
+    <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/bootstrap-icons@1.11.1/font/bootstrap-icons.css">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/toastr.js/latest/toastr.min.css">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/animate.css/4.1.1/animate.min.css">
+    <link rel="stylesheet" href="./styles/style.css">
+    <link rel="stylesheet" href="./styles/styleWordle.css">
+    <meta http-equiv="X-UA-Compatible" content="IE=edge">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <meta charset="UTF-8">
+</head>
+<body>
+    <center>
+        <div class="book-cover">
+            <div class="ribbon"></div>
+            <div class="cover-inner">
+                <br>
+                <h1><strong>Booky</strong></h1>
+                <br><br><br>
+                <h3>Autores</h3>
+                <br>
+                <p>Isunza Frank, Carlos</p>
+                <p>Valdés Uriarte, Santiago</p>
+                <br><br>
+                <div class="row">
+                    <div class="col-5"><button id="booky-btn" class="btn btn-danger">Booky</button></div>
+                    <div class="col-5 offset-1"><button id="library-btn" class="btn btn-warning">Biblioteca</button></div>
+                </div>                
+            </div>
+        </div>
+
+        <div class="book-cover-effect" style="display: none;">
+            <div class="cover-inner">
+                <br>
+                <h1><strong>Booky</strong></h1>
+                <br><br><br>
+                <h3>Autores</h3>
+                <br>
+                <p>Isunza Frank, Carlos</p>
+                <p>Valdés Uriarte, Santiago</p>
+                <br><br>
+                <div class="row">
+                    <div class="col-5"><button id="booky-btn" class="btn btn-danger">Booky</button></div>
+                    <div class="col-5 offset-1"><button id="library-btn" class="btn btn-warning">Biblioteca</button></div>
+                </div>                
+            </div>
+        </div>
+
+        <div class="book-content-booky">
+            <div class="ribbon"></div>
+            <a href="#" id="back-to-cover-booky"><i class="bi bi-arrow-left" style="color: #8B4513;"></i></a>
+            <div class="row">
+                <div class="col-md-5">
+                    <h2>Instrucciones</h2>
+                    <br>
+                    <p>Puedo hacer lo siguiente:</p>
+                    <ul>
+                        <li>Buscar libro</li>
+                        <li>Recomendar libro</li>
+                        <li>Apartar libro</li>
+                        <li>Horario biblioteca</li>
+                        <li>Acerca de instalaciones</li>
+                    </ul>
+                    <br>
+                    <p>Nuestra base de datos está en inglés, tómalo en cuenta a la hora de escribir un título, un género o un idioma.</p>
+                    <br>
+                    <p>“En este libro de encanto, un <strong>secreto</strong> está en <strong>juego</strong>. ¿Puedes adivinar el canto?”</p>
+                </div>
+                <div class="col-md-5 offset-2">
+                    <h2>Chat</h2>
+                    <div class="chatbot ignorar-margen-izq">
+                    </div>
+                    <div class="input-group mt-3">
+                        <input type="text" class="form-control" id="chat-input" placeholder="Pregúntame algo", autocomplete="off">
+                        <div class="input-group-append ml-4">
+                            <button class="btn btn-danger" id="send-btn" type="button" data-bs-toggle="button" autocomplete="off">
+                                <i class="bi bi-send"></i>
+                            </button>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+
+        <div class="book-content-library">
+            <div class="ribbon"></div>
+            <a href="#" id="back-to-cover-library"><i class="bi bi-arrow-left" style="color: #8B4513;"></i></a>
+            <div class="row">
+                <div class="col-md-5">
+                    <h2>Lista de libros</h2>
+                    <ul id="book-list">
+                        <!-- Aquí van tus libros -->
+                        <li onclick="showBook('Libros/El ladron del rayo.pdf#toolbar=0&navpanes=0&scrollbar=0')">Percy Jackson: El ladrón del rayo</li>
+                        <li onclick="showBook('Libros/El mar de mounstros.pdf#toolbar=0&navpanes=0&scrollbar=0')">Percy Jackson: El mar de los mounstros</li>
+                        <li onclick="showBook('Libros/La maldicion del titan.pdf#toolbar=0&navpanes=0&scrollbar=0')">Percy Jackson: La maldición del Titán</li>
+                        <li onclick="showBook('Libros/La batalla del laberinto.pdf#toolbar=0&navpanes=0&scrollbar=0')">Percy Jackson: La batalla del laberinto</li>
+                        <li onclick="showBook('Libros/El ultimo heroe de olimpo.pdf#toolbar=0&navpanes=0&scrollbar=0')">Percy Jackson: El último héroe del Olimpo</li>
+                    </ul>
+                </div>
+                <div class="col-md-5 offset-2">
+                    <div id="viewer" class="ignorar-margen-izq ignorar-margen-arriba">
+                        <!-- Aquí se mostrará el contenido del libro -->
+                    </div>
+                </div>
+            </div>
+        </div>
+
+        <div class="book-cover-effect-close" style="display: none;">
+            <div class="cover-inner">
+                <br>
+                <h1><strong>Booky</strong></h1>
+                <br><br><br>
+                <h3>Autores</h3>
+                <br>
+                <p>Isunza Frank, Carlos</p>
+                <p>Valdés Uriarte, Santiago</p>
+                <br><br>
+                <div class="row">
+                    <div class="col-5"><button id="booky-btn" class="btn btn-danger">Booky</button></div>
+                    <div class="col-5 offset-1"><button id="library-btn" class="btn btn-warning">Biblioteca</button></div>
+                </div>                
+            </div>
+        </div>
+
+        <div class="book-cover-effect-rotate" style="display: none;">
+            <div class="cover-inner">
+                <br>
+                <h1><strong>Booky</strong></h1>
+                <br><br><br>
+                <h3>Autores</h3>
+                <br>
+                <p>Isunza Frank, Carlos</p>
+                <p>Valdés Uriarte, Santiago</p>
+                <br><br>
+                <div class="row">
+                    <div class="col-5"><button id="booky-btn" class="btn btn-danger">Booky</button></div>
+                    <div class="col-5 offset-1"><button id="library-btn" class="btn btn-warning">Biblioteca</button></div>
+                </div>                
+            </div>
+        </div>
+
+        <div class="book-back-cover" style="display: none;">
+            <div class="row">
+                <div class="col-1">
+                    <a href="#" id="rotate-to-cover"><i class="bi bi-arrow-left" style="color: #F5DEB3;"></i></a>
+                </div>
+                <div class="col">
+                    <h1>Wordle</h1>
+                </div>
+            </div>
+    
+            <div id="game-board">
+            
+            </div>
+        
+            <div id="keyboard-cont">
+                <div class="first-row">
+                    <button class="keyboard-button">q</button>
+                    <button class="keyboard-button">w</button>
+                    <button class="keyboard-button">e</button>
+                    <button class="keyboard-button">r</button>
+                    <button class="keyboard-button">t</button>
+                    <button class="keyboard-button">y</button>
+                    <button class="keyboard-button">u</button>
+                    <button class="keyboard-button">i</button>
+                    <button class="keyboard-button">o</button>
+                    <button class="keyboard-button">p</button>
+                </div>
+                <div class="second-row">
+                    <button class="keyboard-button">a</button>
+                    <button class="keyboard-button">s</button>
+                    <button class="keyboard-button">d</button>
+                    <button class="keyboard-button">f</button>
+                    <button class="keyboard-button">g</button>
+                    <button class="keyboard-button">h</button>
+                    <button class="keyboard-button">j</button>
+                    <button class="keyboard-button">k</button>
+                    <button class="keyboard-button">l</button>
+                </div>
+                <div class="third-row">
+                    <button class="keyboard-button">Del</button>
+                    <button class="keyboard-button">z</button>
+                    <button class="keyboard-button">x</button>
+                    <button class="keyboard-button">c</button>
+                    <button class="keyboard-button">v</button>
+                    <button class="keyboard-button">b</button>
+                    <button class="keyboard-button">n</button>
+                    <button class="keyboard-button">m</button>
+                    <button class="keyboard-button">Enter</button>
+                </div>
+            </div>
+        </div>
+
+        <div class="book-back-cover-rotate" style="display: none;">
+            <div class="row">
+                <div class="col-1">
+                    <a href="#" id="rotate-to-cover"><i class="bi bi-arrow-left" style="color: #f6cb79;"></i></a>
+                </div>
+                <div class="col">
+                    <h1>Wordle</h1>
+                </div>
+            </div>
+    
+            <div id="game-board">
+            
+            </div>
+        
+            <div id="keyboard-cont">
+                <div class="first-row">
+                    <button class="keyboard-button">q</button>
+                    <button class="keyboard-button">w</button>
+                    <button class="keyboard-button">e</button>
+                    <button class="keyboard-button">r</button>
+                    <button class="keyboard-button">t</button>
+                    <button class="keyboard-button">y</button>
+                    <button class="keyboard-button">u</button>
+                    <button class="keyboard-button">i</button>
+                    <button class="keyboard-button">o</button>
+                    <button class="keyboard-button">p</button>
+                </div>
+                <div class="second-row">
+                    <button class="keyboard-button">a</button>
+                    <button class="keyboard-button">s</button>
+                    <button class="keyboard-button">d</button>
+                    <button class="keyboard-button">f</button>
+                    <button class="keyboard-button">g</button>
+                    <button class="keyboard-button">h</button>
+                    <button class="keyboard-button">j</button>
+                    <button class="keyboard-button">k</button>
+                    <button class="keyboard-button">l</button>
+                </div>
+                <div class="third-row">
+                    <button class="keyboard-button">Del</button>
+                    <button class="keyboard-button">z</button>
+                    <button class="keyboard-button">x</button>
+                    <button class="keyboard-button">c</button>
+                    <button class="keyboard-button">v</button>
+                    <button class="keyboard-button">b</button>
+                    <button class="keyboard-button">n</button>
+                    <button class="keyboard-button">m</button>
+                    <button class="keyboard-button">Enter</button>
+                </div>
+            </div>
+        </div>
+    </center>
+    <script src="https://code.jquery.com/jquery-3.3.1.slim.min.js"></script>
+    <script src="https://code.jquery.com/jquery-3.6.0.min.js" integrity="sha256-/xUj+3OJU5yExlq6GSYGSHk7tPXikynS7ogEvDej/m4=" crossorigin="anonymous"></script>
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/toastr.js/latest/toastr.min.js"></script>
+    <script src="./scripts/script.js" type="module"></script>
+    <script>
+        function showBook(pdfFileName) {
+            // Puedes usar pdf.js aquí si es necesario, pero si estás utilizando <embed>, es posible que no lo necesites
+            // pdfjsLib.getDocument(pdfFileName).promise.then(function(pdf) {
+            //     // Manejar el PDF
+            // });
+
+            // Limpiar el visor antes de cargar un nuevo libro
+            document.getElementById('viewer').innerHTML = '';
+
+            // Crear un elemento embed y establecer la fuente al PDF seleccionado
+            var embedElement = document.createElement('embed');
+            embedElement.setAttribute('src', pdfFileName);
+            embedElement.setAttribute('width', '383px');
+            embedElement.setAttribute('height', '535px');
+            embedElement.setAttribute('type', 'application/pdf');
+            embedElement.setAttribute('toolbar', 'false');
+
+            // Agregar el elemento embed al visor
+            document.getElementById('viewer').appendChild(embedElement);
+        }
+    </script>
+    <script>
+        updateChatbotResponse("Booky: ¡Hola! Soy Booky, el chatbot de la biblioteca. ¿En qué puedo ayudarte?");
+        $(document).ready(function() {
+            $('#booky-btn').click(function() {
+                $('.book-cover').hide();
+                $('.book-cover-effect').css('display', 'block');
+                setTimeout(function() {
+                    $('.book-cover-effect').hide();
+                    $('.book-content-booky').show();
+                }, 800);
+            });
+        
+            $('#back-to-cover-booky').click(function() {
+                $('.book-content-booky').hide();
+                $('.book-cover-effect-close').css('display', 'block');
+                setTimeout(function() {
+                    $('.book-cover-effect-close').hide();
+                    $('.book-cover').show();
+                }, 800);
+            });
+
+            $('#library-btn').click(function() {
+                $('.book-cover').hide();
+                $('.book-cover-effect').css('display', 'block');
+                setTimeout(function() {
+                    $('.book-cover-effect').hide();
+                    $('.book-content-library').show();
+                }, 800);
+            });
+
+            $('#back-to-cover-library').click(function() {
+                $('.book-content-library').hide();
+                $('.book-cover-effect-close').css('display', 'block');
+                setTimeout(function() {
+                    $('.book-cover-effect-close').hide();
+                    $('.book-cover').show();
+                }, 800);
+            });
+
+            $('#rotate-to-cover').click(function() {
+                $('.book-back-cover').hide();
+                $('.book-back-cover-rotate').show();
+                setTimeout(function() {
+                    $('.book-back-cover-rotate').hide();
+                    $('.book-cover').show();
+                }, 800);
+            });
+
+            $('#send-btn').click(function() {
+                var message = $('#chat-input').val();
+                if (message == 'juego secreto') {
+                    $('.book-content-booky').hide();
+                    $('.book-cover-effect-close').css('display', 'block');
+                    setTimeout(function() {
+                        $('.book-cover-effect-close').hide();
+                        $('.book-cover-effect-rotate').show()
+                        setTimeout(function() {
+                            $('.book-cover').hide();
+                            $('.book-cover-effect-rotate').hide();
+                            $('.book-back-cover').show();
+                        }, 1200);
+                    }, 1000);
+                }
+                else {
+                    updateUserMessage(message);
+                    $.ajax({
+                        url: "http://127.0.0.1:8000/",
+                        type: "GET",
+                        data: {message: message},
+                        contentType: "application/json; charset=utf-8",
+                        dataType: "json",
+                        success: function(data) {
+                            console.log(data);  // Log the response to see what you're getting
+                            updateChatbotResponse(data.message);
+                        },
+                        error: (error) => {
+                         console.error("Error occurred:", error);
+                        }
+                    });
+                }
+                console.log(message);
+                $('#chat-input').val('');
+            });
+        });
+
+        function updateChatbotResponse(response) {
+            var chatbotMessage = document.createElement('div');
+            chatbotMessage.innerHTML = response; // Use innerHTML to render HTML tags
+            chatbotMessage.className = 'chatbot-message';
+                
+            var chat = document.querySelector('.chatbot');
+            chat.appendChild(chatbotMessage);
+                
+            chat.scrollTop = chat.scrollHeight;
+        }
+
+        function updateUserMessage(message) {
+            var userMessage = document.createElement('div');
+            userMessage.textContent = message;
+            userMessage.className = 'user-message';
+
+            var chat = document.querySelector('.chatbot');
+            chat.appendChild(userMessage);
+
+            chat.scrollTop = chat.scrollHeight;
+        }
+
+    </script>
+</body>
+</html>
