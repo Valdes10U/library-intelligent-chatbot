@@ -4,6 +4,23 @@ Academic project focused on intelligent information retrieval for library servic
 
 This repository contains a conversational chatbot (Booky) that supports queries about books, recommendations, rental flow, and library information through an intent-based LSTM model and a FastAPI backend.
 
+## Demo (Example Conversation)
+
+The following is a sample interaction after starting the API and frontend locally:
+
+```text
+User: hola
+Booky: Es un gusto verte en la biblioteca! ¿En que te puedo ayudar?
+
+User: quiero buscar un libro por autor
+Booky: Genial, dime el autor que quieres buscar
+
+User: j.k. rowling
+Booky: Libros que te encontramos del autor que mencionaste: ...
+```
+
+This transcript is illustrative and based on the current intent-routing logic in the academic prototype.
+
 ## Why This Project Matters
 
 This project demonstrates practical skills relevant to data science and applied ML roles:
@@ -114,6 +131,16 @@ Example:
 curl "http://127.0.0.1:8000/?message=hola"
 ```
 
+## Testing
+
+A basic smoke test script is included to validate that the API responds and returns JSON with a `message` key.
+
+Run it while the API is running:
+
+```bash
+python3 tests/smoke_test_api.py
+```
+
 ## Data and Model Notes
 
 - Intent patterns are stored in `src/backend/data/intents_level1.json`.
@@ -139,6 +166,14 @@ curl "http://127.0.0.1:8000/?message=hola"
 - Add confidence thresholds and fallback analytics
 - Add Docker support for reproducible deployment
 - Add model training notebook and experiment tracking summary
+
+## Contributing
+
+Lightweight contribution guidelines are available in `CONTRIBUTING.md`.
+
+## License
+
+This project is distributed under the MIT License. See `LICENSE`.
 
 ## Author
 
